@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json">
   <title>Iris AI - Your Vision Assistant</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,6 +13,13 @@
       <div class="iris-logo"></div>
       <h1>Iris AI</h1>
     </header>
+
+    <!-- Camera Flip Button -->
+    <button id="flipCameraBtn" class="camera-flip-btn hidden" aria-label="Switch camera" title="Switch Camera">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+      </svg>
+    </button>
 
     <main id="interaction-area" class="interaction-area">
       <div id="camera-container" class="camera-container hidden">
@@ -24,14 +31,14 @@
       </div>
 
       <div id="chat-display" class="chat-display hidden">
-        <div id="descriptionText" class="chat-bubble"></div>
+        <div id="descriptionText" class="chat-bubble">Analyzing surroundings...</div>
       </div>
     </main>
 
     <!-- PWA Install Prompt -->
     <div id="install-prompt" class="install-prompt hidden">
-      <button id="install-button" class="install-button">Install Iris AI</button>
-      <p class="install-text">Add Iris AI to your home screen for offline access and native app experience</p>
+      <p class="install-text">Add Iris AI to your home screen for offline access</p>
+      <button id="install-button" class="install-button">Install App</button>
     </div>
   </div>
 
@@ -56,7 +63,6 @@
       });
     });
 
-    // Hide install prompt if app is already installed
     window.addEventListener('appinstalled', () => {
       const installPrompt = document.getElementById('install-prompt');
       installPrompt.classList.add('hidden');
