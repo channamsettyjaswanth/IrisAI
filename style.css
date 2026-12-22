@@ -1,0 +1,150 @@
+:root {
+  --bg-color: #050505;
+  --text-color: #f0f0f0;
+  --accent-color: #6366f1;
+  --iris-glow: rgba(99, 102, 241, 0.5);
+}
+
+body.iris-theme {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', -apple-system, sans-serif;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 40px;
+  text-align: center;
+}
+
+.iris-logo {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--accent-color), #000);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 40px var(--iris-glow);
+  animation: pulse-glow 3s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--iris-glow); transform: scale(1); }
+  50% { box-shadow: 0 0 60px var(--iris-glow); transform: scale(1.1); }
+}
+
+.interaction-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.instruction-text {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  animation: fade-in-out 3s infinite;
+}
+
+@keyframes fade-in-out {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.camera-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.chat-bubble {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 30px;
+  max-width: 80%;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hidden { display: none !important; }
+
+/* PWA Install Prompt Styles */
+.install-prompt {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(99, 102, 241, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 20px 40px;
+  border-radius: 30px;
+  text-align: center;
+  z-index: 100;
+  animation: slide-up 0.5s ease-out;
+}
+
+.install-prompt.hidden {
+  animation: slide-down 0.3s ease-in forwards;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to { opacity: 0; transform: translateX(-50%) translateY(20px); }
+}
+
+.install-button {
+  background: white;
+  color: #050505;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.install-button:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.install-text {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 10px;
+  font-size: 0.9rem;
+}

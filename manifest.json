@@ -1,0 +1,29 @@
+{
+  "name": "Iris AI - Vision Assistant",
+  "short_name": "Iris AI",
+  "description": "Real-time AI visual assistant for blind people - describes surroundings via camera",
+  "start_url": "./index.html?source=app",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050505",
+  "theme_color": "#6366f1",
+  "scope": ".",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2210%22>👁️</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2210%22>👁️</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "splash_pages": [
+    {
+      "src": "./index.html",
+      "color": "#050505"
+    }
+  ]
+}

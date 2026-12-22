@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="manifest.json">
+  <title>Iris AI - Your Vision Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="iris-theme">
+  <div id="app" class="app-container">
+    <header class="app-header">
+      <div class="iris-logo"></div>
+      <h1>Iris AI</h1>
+    </header>
+
+    <main id="interaction-area" class="interaction-area">
+      <div id="camera-container" class="camera-container hidden">
+        <video id="localVideo" autoplay playsinline muted aria-label="Camera feed"></video>
+      </div>
+
+      <div id="action-prompt" class="action-prompt">
+        <p class="instruction-text">Tap anywhere to continue</p>
+      </div>
+
+      <div id="chat-display" class="chat-display hidden">
+        <div id="descriptionText" class="chat-bubble"></div>
+      </div>
+    </main>
+
+    <!-- PWA Install Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+      <button id="install-button" class="install-button">Install Iris AI</button>
+      <p class="install-text">Add Iris AI to your home screen for offline access and native app experience</p>
+    </div>
+  </div>
+
+  <script>
+    // Handle PWA install prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      const installPrompt = document.getElementById('install-prompt');
+      const installButton = document.getElementById('install-button');
+      installPrompt.classList.remove('hidden');
+
+      installButton.addEventListener('click', () => {
+        deferredPrompt.prompt();
+        const choiceConfirm = window.confirm('Would you like to install Iris AI on your home screen?');
+        if (choiceConfirm) {
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('User accepted the PWA install');
+            }
+            installPrompt.classList.add('hidden');
+            deferredPrompt = null;
+          });
+        }
+      });
+    });
+
+    // Hide install prompt if app is already installed
+    window.addEventListener('appinstalled', () => {
+      const installPrompt = document.getElementById('install-prompt');
+      installPrompt.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
