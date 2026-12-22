@@ -35,6 +35,8 @@
     </div>
   </div>
 
+  <script src="script.js"></script>
+
   <script>
     // Handle PWA install prompt
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -44,17 +46,13 @@
       installPrompt.classList.remove('hidden');
 
       installButton.addEventListener('click', () => {
-        deferredPrompt.prompt();
-        const choiceConfirm = window.confirm('Would you like to install Iris AI on your home screen?');
-        if (choiceConfirm) {
-          deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
-              console.log('User accepted the PWA install');
-            }
-            installPrompt.classList.add('hidden');
-            deferredPrompt = null;
-          });
-        }
+        e.prompt();
+        e.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('User accepted the PWA install');
+          }
+          installPrompt.classList.add('hidden');
+        });
       });
     });
 
